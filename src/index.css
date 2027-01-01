@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --font-display: "Amiri", Georgia, "Times New Roman", serif;
+  --font-ui: "Cairo", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden !important;
+  background-color: #050505;
+  font-family: var(--font-ui);
+  overscroll-behavior: none !important;
+  overscroll-behavior-y: none !important;
+  overscroll-behavior-x: none !important;
+  touch-action: none !important;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.modal-scroll {
+  max-height: 85vh;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y !important;
+  overscroll-behavior: contain !important;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom thin range input for settings */
+input[type="range"].horror-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(180, 198, 192, 0.22);
+  outline: none;
+  touch-action: pan-x !important;
+}
+
+input[type="range"].horror-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #c9d6d1;
+  border: 2px solid #0e1615;
+  cursor: pointer;
+}
+
+input[type="range"].horror-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #c9d6d1;
+  border: 2px solid #0e1615;
+  cursor: pointer;
+}
+
+@keyframes wardHeartbeatPulse {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  18% {
+    opacity: 0.92;
+  }
+  34% {
+    opacity: 0.52;
+  }
+  48% {
+    opacity: 0.82;
+  }
+  70% {
+    opacity: 0.45;
+  }
+}
+
+.ward-heartbeat-pulse {
+  animation: wardHeartbeatPulse 0.95s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .transition-screen {
+    transition-duration: 0.01ms !important;
+  }
+  .ward-heartbeat-pulse {
+    animation: none !important;
+  }
+}
